@@ -91,7 +91,7 @@ fetch("data/bangkok_districts_2024.geojson")
         console.error(error);
 
         document.getElementById("district-info").innerHTML =
-            "<p>Could not load district data. Check that the GeoJSON file exists at <code>data/bangkok_50_districts_2024.geojson</code>.</p>";
+            "<p>Could not load district data. Check that the GeoJSON file exists at <code>data/bangkok_districts_2024.geojson</code>.</p>";
     });
 
 const legend = L.control({ position: "bottomright" });
