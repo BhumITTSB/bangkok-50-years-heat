@@ -368,3 +368,26 @@ footer {
         font-size: 16px;
     }
 }
+
+
+.map-legend {
+    background: #191e1b;
+    color: #edf0e9;
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.map-legend strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.map-legend span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+}
