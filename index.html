@@ -1,1 +1,98 @@
 <!DOCTYPE html>
+<html lang="en">
+  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangkok: 50 Years of Heat</title>
+    <meta name="description" content="An independent research project exploring 50 years of urban climate change in Bangkok.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="#" class="logo">BKK<span>·</span>HEAT</a>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#districts">Districts</a>
+      <a href="#history">History</a>
+      <a href="#methodology">Methodology</a>    
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-content">
+        <p class="eyebrow">AN URBAN CLIMATE RESEARCH PROJECT</p>
+        <h1>50 YEARS<br>OF <span>HEAT.</span></h1>
+        <p class="hero-description">Exploring five decades of temperature change, urban development and environmental patterns across Bangkok, Thailand. </p>
+        <a href="#districts" class="explore-button">EXPLORE THE DATA \/</a>
+      </div>
+      <div class="hero-meta">
+        <span>BANGKOK, THAILAND</span>
+        <span>1976 — 2025</span>
+      </div>
+    </section>
+    <section class="section" id="districts">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / SPATIAL ANALYSIS</p>
+          <h2>Bangkok by district.</h2>
+        </div>
+        <p class="section-description">aExplore differences in daytime land surface temperature across Bangkok's 50 districts. </p>
+      </div>
+      <div class="map-panel">
+        <div class="map-header">
+          <span>LAND SURFACE TEMPERATURE</span>
+          <span>MARCH – MAY 2024</span>
+        </div>
+        <div id="map"></div>
+        <div class="map-footer">
+          <span>Source: Landsat 8/9 Collection 2 Level-2</span>
+          <span>Unit: °C</span>
+        </div>
+      </div>
+      <div id="district-info" class="district-info">
+        <p>Select a district on the map to inspect its data.</p>
+      </div>
+    </section>
+    <section class="section" id="history">
+      <p class="eyebrow">02 / HISTORICAL ANALYSIS</p>
+      <h2>Five decades of change.</h2>
+      <p class="section-description">Historical air temperature trends across Bangkok, using ERA5-Land climate data. </p>
+      <div class="placeholder-panel">
+        <p>HISTORICAL TEMPERATURE VISUALIZATION</p>
+        <span>Historical dataset integration coming next.</span>
+      </div>
+    </section>
+    <section class="section" id="methodology">
+      <p class="eyebrow">03 / RESEARCH</p>
+      <h2>Understanding the data.</h2>
+      <div class="method-grid">
+        <article>
+          <span>01</span>
+          <h3>Air temperature</h3>
+          <p>ERA5-Land monthly climate data is used to examine long-term atmospheric temperature. </p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Surface temperature</h3>
+          <p>Landsat satellite observations are used to investigate spatial differences in daytime land surface temperature. </p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Land cover</h3>
+          <p>Dynamic World classifications are used to examine built-up areas, vegetation and water. </p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>BKK HEAT — INDEPENDENT RESEARCH</span>
+    <span>1976–2025</span>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
