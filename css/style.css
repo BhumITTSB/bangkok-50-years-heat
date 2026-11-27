@@ -1,1 +1,370 @@
-/* style */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #101311;
+    --surface: #191e1b;
+    --surface-light: #222a25;
+    --text: #edf0e9;
+    --muted: #929b92;
+    --accent: #e8a45b;
+    --border: rgba(255,255,255,0.10);
+    --mono: 'DM Mono', monospace;
+    --sans: 'Manrope', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navbar {
+    height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(16,19,17,0.94);
+    backdrop-filter: blur(14px);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 680px;
+    padding: 130px 10% 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 78% 40%, rgba(198,91,43,0.15), transparent 45%),
+        linear-gradient(135deg, #101311, #191e19);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border: 1px solid rgba(232,164,91,0.12);
+    border-radius: 50%;
+    right: 8%;
+    top: 18%;
+    box-shadow: 0 0 0 55px rgba(232,164,91,0.025), 0 0 0 110px rgba(232,164,91,0.02);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: clamp(65px, 11vw, 135px);
+    line-height: 0.92;
+    letter-spacing: -9px;
+    font-weight: 800;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 460px;
+    margin-top: 32px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.explore-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 22px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.explore-button:hover {
+    background: var(--accent);
+    color: var(--background);
+}
+
+.hero-meta {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 100px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.section {
+    padding: 110px 10%;
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+h2 {
+    font-size: clamp(35px, 5vw, 57px);
+    letter-spacing: -2.5px;
+    line-height: 1.1;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 390px;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.map-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+}
+
+.map-header,
+.map-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    padding: 8px 4px 15px;
+}
+
+.map-footer {
+    padding: 15px 4px 5px;
+    font-size: 9px;
+}
+
+#map {
+    width: 100%;
+    height: 560px;
+    background: #252c27;
+    z-index: 1;
+}
+
+.district-info {
+    margin-top: 18px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    min-height: 85px;
+}
+
+.placeholder-panel {
+    margin-top: 35px;
+    min-height: 240px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    padding: 25px;
+}
+
+.placeholder-panel p {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+
+.placeholder-panel span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 45px;
+}
+
+.method-grid article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+}
+
+.method-grid article > span {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+
+.method-grid h3 {
+    font-size: 18px;
+    margin: 25px 0 12px;
+}
+
+.method-grid p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 10%;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.leaflet-container {
+    font-family: var(--sans);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.leaflet-popup-content {
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 590px;
+        padding: 110px 7% 35px;
+    }
+
+    h1 {
+        letter-spacing: -5px;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .section-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 430px;
+    }
+
+    .map-header,
+    .map-footer {
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 430px) {
+    nav {
+        gap: 9px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+}
