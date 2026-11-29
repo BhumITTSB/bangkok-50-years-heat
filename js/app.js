@@ -33,7 +33,7 @@ const layerSettings = {
         property: "tree_cover_pct",
         unit: "%",
         source: "Dynamic World V1",
-        breaks: [5, 10, 20, 30],
+        breaks: [1, 3, 5, 10],
         colors: ["#b5d99c","#82c65b","#49a334","#247a29","#08451a"]
     },
     
