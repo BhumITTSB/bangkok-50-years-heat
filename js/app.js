@@ -125,3 +125,181 @@ legend.onAdd = function () {
 };
 
 legend.addTo(map);
+
+function signedTemperature(value) {
+    return (value > 0 ? "+" : "") + value.toFixed(2) + "°C";
+}
+
+async function loadTemperatureHistory() {
+    try {
+        const response = await fetch(
+            "data/temperature_history.json?v=1"
+        );
+        
+        if (!response.ok) {
+            throw new Error("Historical dataset unavailable");
+        }
+        
+        const data = await response.json();
+        const metadata = data.metadata;
+        const annual = data.annual_data;
+        
+        if (annual.length !== 50) {
+            throw new Error("Expected 50 annual observations");
+        }
+        
+        const years = annual.map(d => d.year);
+        
+        document.getElementById("total-warming").textContent =
+            signedTemperature(metadata.fitted_change_c);
+        
+        document.getElementById("decade-warming").textContent =
+            signedTemperature(metadata.warming_per_decade_c);
+        
+        document.getElementById("baseline-temp").textContent =
+            metadata.baseline_c.toFixed(2) + "°C";
+        
+        const chart = new Chart(
+            document.getElementById("temperature-chart"),
+            {
+                type: "line",
+                data: {
+                    labels: years,
+                    datasets: [
+                        {
+                            label: "Annual temperature",
+                            data: annual.map(d => d.mean_air_temp_c),
+                            borderColor: "#e8a45b",
+                            backgroundColor: "#e8a45b",
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            pointHoverRadius: 6,
+                            tension: 0
+                        },
+                        {
+                            label: "5-year moving average",
+                            data: annual.map(d => d["5_year_average"]),
+                            borderColor: "#83b9a2",
+                            backgroundColor: "#83b9a2",
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            tension: 0
+                        },
+                        {
+                            label: "Linear warming trend",
+                            data: annual.map(d => d.trend_c),
+                            borderColor: "#b7bcb5",
+                            borderDash: [6, 6],
+                            borderWidth: 1.5,
+                            pointRadius: 0
+                        },
+                        {
+                            label: "1991–2020 baseline",
+                            ata: annual.map(() => metadata.baseline_c),
+                            borderColor: "#7a8ca5",
+                            borderDash: [3, 5],
+                            borderWidth: 1,
+                            pointRadius: 0
+                        },
+                        {
+                            label: "Selected year",
+                            data: annual.map(() => null),
+                            pointRadius: 7,
+                            pointBackgroundColor: "#ffffff",
+                            pointBorderColor: "#e8a45b",
+                            pointBorderWidth: 3,
+                            showLine: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: "index",
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "#929b92",
+                                boxWidth: 20,
+                                filter: item =>
+                                    item.text !== "Selected year"
+                            }
+                        },
+                        tooltip: {
+                            filter: item => item.datasetIndex !== 4,
+                            callbacks: {
+                                label: context =>
+                                    context.dataset.label + ": " +
+                                    context.parsed.y.toFixed(2) + "°C"
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: "#929b92",
+                                maxTicksLimit: 11
+                            },
+                            grid: {
+                                color: "rgba(255,255,255,0.04)"
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: "#929b92",
+                                callback: value => value + "°C"
+                            },
+                            grid: {
+                                color: "rgba(255,255,255,0.08)"
+                            }
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const year = years[elements[0].index];
+                            document.getElementById("year-slider").value = year;
+                            updateYear(year);
+                        }
+                    }
+                }
+            }
+        );
+        
+        function updateYear(year) {
+            const index = annual.findIndex(
+                d => Number(d.year) === Number(year)
+            );
+            
+            if (index === -1) return;
+            const record = annual[index];
+            document.getElementById("selected-year").textContent = record.year;
+            document.getElementById("selected-temp").textContent = record.mean_air_temp_c.toFixed(2) + "°C";
+            const anomaly = document.getElementById("selected-anomaly");
+            anomaly.textContent = signedTemperature(record.anomaly_c);
+            anomaly.style.color =
+                record.anomaly_c > 0 ? "#e8a45b" :
+                record.anomaly_c < 0 ? "#83b9d9" :
+                "#edf0e9";
+            chart.data.datasets[4].data = annual.map(
+                (d, i) => i === index ? d.mean_air_temp_c : null
+            );
+            chart.update("none");
+        }
+        const slider = document.getElementById("year-slider");
+        slider.addEventListener("input", event => {
+            updateYear(Number(event.target.value));
+        });
+        updateYear(Number(slider.value));
+    } catch (error) {
+        console.error("Historical temperature error:", error);
+
+        document.querySelector(".chart-container").textContent =
+            "Unable to load historical temperature data: " +
+            error.message;
+    }
+}
+
+loadTemperatureHistory();
