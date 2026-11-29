@@ -16,8 +16,7 @@ const layerSettings = {
         source: "Landsat 8/9 Collection 2 Level-2",
         breaks: [39, 41, 43, 44, 45],
         colors: [
-            "#2563eb", "#0d9488", "#84cc16",
-            "#eab308", "#f97316", "#dc2626"
+            "#2563eb","#0d9488","#84cc16","#eab308","#f97316","#dc2626"
         ]
     },
     
@@ -27,10 +26,7 @@ const layerSettings = {
         unit: "%",
         source: "Dynamic World V1",
         breaks: [20, 40, 60, 80],
-        colors: [
-            "#eee5d8", "#d4b89e", "#ba8967",
-            "#995c40", "#713421"
-        ]
+        colors: ["#eee5d8","#d4b89e","#ba8967","#995c40","#713421"]
     },
     
     trees: {
@@ -39,10 +35,7 @@ const layerSettings = {
         unit: "%",
         source: "Dynamic World V1",
         breaks: [5, 10, 20, 30],
-        colors: [
-            "#e5efdc", "#b4d69d", "#79b66d",
-            "#39864a", "#14532d"
-        ]
+        colors: ["#b5d99c","#82c65b","#49a334","#247a29","#08451a"]
     },
     
     vegetation: {
@@ -51,10 +44,7 @@ const layerSettings = {
         unit: "%",
         source: "Dynamic World V1",
         breaks: [10, 25, 50, 75],
-        colors: [
-            "#f1f4cf", "#d6e58c", "#afce54",
-            "#78a632", "#456c20"
-        ]
+        colors: ["#f1f4cf","#d6e58c","#afce54","#78a632","#456c20"]
     },
     
     water: {
@@ -63,10 +53,7 @@ const layerSettings = {
         unit: "%",
         source: "Dynamic World V1",
         breaks: [2, 5, 10, 25],
-        colors: [
-            "#e0f2fe", "#bae6fd", "#7dd3fc",
-            "#0284c7", "#0c4a6e"
-        ]
+        colors: ["#e0f2fe","#bae6fd","#7dd3fc","#0284c7","#0c4a6e"]
     },
     
     ndvi: {
@@ -75,10 +62,7 @@ const layerSettings = {
         unit: "",
         source: "Landsat 8/9 Collection 2 Level-2",
         breaks: [0, 0.1, 0.2, 0.3],
-        colors: [
-            "#a16207", "#e5d7a0", "#d9ed92",
-            "#76b852", "#166534"
-        ]
+        colors: ["#a16207","#e5d7a0","#d9ed92","#76b852","#166534"]
     }
 };
 
