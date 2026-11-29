@@ -1,0 +1,365 @@
+{
+  "metadata": {
+    "source": "ERA5-Land",
+    "variable": "2m air temperature",
+    "unit": "Celsius",
+    "start_year": 1976,
+    "end_year": 2025,
+    "baseline_period": "1991-2020",
+    "baseline_c": 27.6791,
+    "warming_per_decade_c": 0.0996,
+    "fitted_change_c": 0.4879
+  },
+  "annual_data": [
+    {
+      "year": 1976,
+      "mean_air_temp_c": 26.632736162,
+      "5_year_average": null,
+      "anomaly_c": -1.0463997928,
+      "trend_c": 27.3883105377
+    },
+    {
+      "year": 1977,
+      "mean_air_temp_c": 27.5542681671,
+      "5_year_average": null,
+      "anomaly_c": -0.1248677877,
+      "trend_c": 27.3982667257
+    },
+    {
+      "year": 1978,
+      "mean_air_temp_c": 27.4342593768,
+      "5_year_average": 27.5012483889,
+      "anomaly_c": -0.244876578,
+      "trend_c": 27.4082229136
+    },
+    {
+      "year": 1979,
+      "mean_air_temp_c": 28.0531575219,
+      "5_year_average": 27.6072504074,
+      "anomaly_c": 0.3740215671,
+      "trend_c": 27.4181791016
+    },
+    {
+      "year": 1980,
+      "mean_air_temp_c": 27.8318207168,
+      "5_year_average": 27.5366095114,
+      "anomaly_c": 0.1526847621,
+      "trend_c": 27.4281352896
+    },
+    {
+      "year": 1981,
+      "mean_air_temp_c": 27.1627462546,
+      "5_year_average": 27.5326573928,
+      "anomaly_c": -0.5163897002,
+      "trend_c": 27.4380914775
+    },
+    {
+      "year": 1982,
+      "mean_air_temp_c": 27.2010636871,
+      "5_year_average": 27.3953890904,
+      "anomaly_c": -0.4780722677,
+      "trend_c": 27.4480476655
+    },
+    {
+      "year": 1983,
+      "mean_air_temp_c": 27.4144987839,
+      "5_year_average": 27.2765856076,
+      "anomaly_c": -0.2646371709,
+      "trend_c": 27.4580038535
+    },
+    {
+      "year": 1984,
+      "mean_air_temp_c": 27.3668160098,
+      "5_year_average": 27.2869487601,
+      "anomaly_c": -0.312319945,
+      "trend_c": 27.4679600415
+    },
+    {
+      "year": 1985,
+      "mean_air_temp_c": 27.2378033025,
+      "5_year_average": 27.4064002048,
+      "anomaly_c": -0.4413326523,
+      "trend_c": 27.4779162294
+    },
+    {
+      "year": 1986,
+      "mean_air_temp_c": 27.2145620175,
+      "5_year_average": 27.4132412691,
+      "anomaly_c": -0.4645739373,
+      "trend_c": 27.4878724174
+    },
+    {
+      "year": 1987,
+      "mean_air_temp_c": 27.7983209105,
+      "5_year_average": 27.4790527317,
+      "anomaly_c": 0.1191849557,
+      "trend_c": 27.4978286054
+    },
+    {
+      "year": 1988,
+      "mean_air_temp_c": 27.4487041052,
+      "5_year_average": 27.6343756804,
+      "anomaly_c": -0.2304318496,
+      "trend_c": 27.5077847933
+    },
+    {
+      "year": 1989,
+      "mean_air_temp_c": 27.6958733231,
+      "5_year_average": 27.7585480016,
+      "anomaly_c": 0.0167373683,
+      "trend_c": 27.5177409813
+    },
+    {
+      "year": 1990,
+      "mean_air_temp_c": 28.0144180456,
+      "5_year_average": 27.7133969663,
+      "anomaly_c": 0.3352820908,
+      "trend_c": 27.5276971693
+    },
+    {
+      "year": 1991,
+      "mean_air_temp_c": 27.8354236235,
+      "5_year_average": 27.7401158169,
+      "anomaly_c": 0.1562876687,
+      "trend_c": 27.5376533573
+    },
+    {
+      "year": 1992,
+      "mean_air_temp_c": 27.5725657344,
+      "5_year_average": 27.7340177454,
+      "anomaly_c": -0.1065702204,
+      "trend_c": 27.5476095452
+    },
+    {
+      "year": 1993,
+      "mean_air_temp_c": 27.5822983578,
+      "5_year_average": 27.6360729498,
+      "anomaly_c": -0.096837597,
+      "trend_c": 27.5575657332
+    },
+    {
+      "year": 1994,
+      "mean_air_temp_c": 27.6653829656,
+      "5_year_average": 27.5121312967,
+      "anomaly_c": -0.0137529892,
+      "trend_c": 27.5675219212
+    },
+    {
+      "year": 1995,
+      "mean_air_temp_c": 27.5246940679,
+      "5_year_average": 27.6041482918,
+      "anomaly_c": -0.1544418869,
+      "trend_c": 27.5774781092
+    },
+    {
+      "year": 1996,
+      "mean_air_temp_c": 27.215715358,
+      "5_year_average": 27.777258085,
+      "anomaly_c": -0.4634205967,
+      "trend_c": 27.5874342971
+    },
+    {
+      "year": 1997,
+      "mean_air_temp_c": 28.0326507096,
+      "5_year_average": 27.6234487099,
+      "anomaly_c": 0.3535147548,
+      "trend_c": 27.5973904851
+    },
+    {
+      "year": 1998,
+      "mean_air_temp_c": 28.4478473241,
+      "5_year_average": 27.5803636207,
+      "anomaly_c": 0.7687113693,
+      "trend_c": 27.6073466731
+    },
+    {
+      "year": 1999,
+      "mean_air_temp_c": 26.89633609,
+      "5_year_average": 27.6350525124,
+      "anomaly_c": -0.7827998648,
+      "trend_c": 27.617302861
+    },
+    {
+      "year": 2000,
+      "mean_air_temp_c": 27.3092686218,
+      "5_year_average": 27.5651351415,
+      "anomaly_c": -0.3698673329,
+      "trend_c": 27.627259049
+    },
+    {
+      "year": 2001,
+      "mean_air_temp_c": 27.4891598167,
+      "5_year_average": 27.4111977467,
+      "anomaly_c": -0.189976138,
+      "trend_c": 27.637215237
+    },
+    {
+      "year": 2002,
+      "mean_air_temp_c": 27.6830638551,
+      "5_year_average": 27.5771164417,
+      "anomaly_c": 0.0039279004,
+      "trend_c": 27.647171425
+    },
+    {
+      "year": 2003,
+      "mean_air_temp_c": 27.6781603499,
+      "5_year_average": 27.6588040551,
+      "anomaly_c": -0.0009756049,
+      "trend_c": 27.6571276129
+    },
+    {
+      "year": 2004,
+      "mean_air_temp_c": 27.7259295652,
+      "5_year_average": 27.7068547542,
+      "anomaly_c": 0.0467936104,
+      "trend_c": 27.6670838009
+    },
+    {
+      "year": 2005,
+      "mean_air_temp_c": 27.7177066885,
+      "5_year_average": 27.6843613884,
+      "anomaly_c": 0.0385707337,
+      "trend_c": 27.6770399889
+    },
+    {
+      "year": 2006,
+      "mean_air_temp_c": 27.7294133123,
+      "5_year_average": 27.587487511,
+      "anomaly_c": 0.0502773575,
+      "trend_c": 27.6869961768
+    },
+    {
+      "year": 2007,
+      "mean_air_temp_c": 27.570597026,
+      "5_year_average": 27.5417934195,
+      "anomaly_c": -0.1085389288,
+      "trend_c": 27.6969523648
+    },
+    {
+      "year": 2008,
+      "mean_air_temp_c": 27.1937909629,
+      "5_year_average": 27.636280011,
+      "anomaly_c": -0.4853449919,
+      "trend_c": 27.7069085528
+    },
+    {
+      "year": 2009,
+      "mean_air_temp_c": 27.4974591076,
+      "5_year_average": 27.4917071129,
+      "anomaly_c": -0.1816768471,
+      "trend_c": 27.7168647408
+    },
+    {
+      "year": 2010,
+      "mean_air_temp_c": 28.1901396461,
+      "5_year_average": 27.5817083075,
+      "anomaly_c": 0.5110036914,
+      "trend_c": 27.7268209287
+    },
+    {
+      "year": 2011,
+      "mean_air_temp_c": 27.0065488218,
+      "5_year_average": 27.6498549758,
+      "anomaly_c": -0.6725871329,
+      "trend_c": 27.7367771167
+    },
+    {
+      "year": 2012,
+      "mean_air_temp_c": 28.020602999,
+      "5_year_average": 27.6788037484,
+      "anomaly_c": 0.3414670442,
+      "trend_c": 27.7467333047
+    },
+    {
+      "year": 2013,
+      "mean_air_temp_c": 27.5345243045,
+      "5_year_average": 27.6588956869,
+      "anomaly_c": -0.1446116503,
+      "trend_c": 27.7566894926
+    },
+    {
+      "year": 2014,
+      "mean_air_temp_c": 27.6422029704,
+      "5_year_average": 27.8700401768,
+      "anomaly_c": -0.0369329843,
+      "trend_c": 27.7666456806
+    },
+    {
+      "year": 2015,
+      "mean_air_temp_c": 28.090599339,
+      "5_year_average": 27.7647963801,
+      "anomaly_c": 0.4114633842,
+      "trend_c": 27.7766018686
+    },
+    {
+      "year": 2016,
+      "mean_air_temp_c": 28.0622712712,
+      "5_year_average": 27.7444808977,
+      "anomaly_c": 0.3831353165,
+      "trend_c": 27.7865580566
+    },
+    {
+      "year": 2017,
+      "mean_air_temp_c": 27.4943840156,
+      "5_year_average": 27.8731257326,
+      "anomaly_c": -0.1847519392,
+      "trend_c": 27.7965142445
+    },
+    {
+      "year": 2018,
+      "mean_air_temp_c": 27.4329468922,
+      "5_year_average": 27.9043994051,
+      "anomaly_c": -0.2461890625,
+      "trend_c": 27.8064704325
+    },
+    {
+      "year": 2019,
+      "mean_air_temp_c": 28.2854271448,
+      "5_year_average": 27.776062194,
+      "anomaly_c": 0.6062911901,
+      "trend_c": 27.8164266205
+    },
+    {
+      "year": 2020,
+      "mean_air_temp_c": 28.2469677014,
+      "5_year_average": 27.7657515128,
+      "anomaly_c": 0.5678317466,
+      "trend_c": 27.8263828085
+    },
+    {
+      "year": 2021,
+      "mean_air_temp_c": 27.4205852161,
+      "5_year_average": 27.943012093,
+      "anomaly_c": -0.2585507387,
+      "trend_c": 27.8363389964
+    },
+    {
+      "year": 2022,
+      "mean_air_temp_c": 27.4428306094,
+      "5_year_average": 28.0072333065,
+      "anomaly_c": -0.2363053453,
+      "trend_c": 27.8462951844
+    },
+    {
+      "year": 2023,
+      "mean_air_temp_c": 28.319249793,
+      "5_year_average": 27.8353460246,
+      "anomaly_c": 0.6401138383,
+      "trend_c": 27.8562513724
+    },
+    {
+      "year": 2024,
+      "mean_air_temp_c": 28.6065332126,
+      "5_year_average": null,
+      "anomaly_c": 0.9273972578,
+      "trend_c": 27.8662075603
+    },
+    {
+      "year": 2025,
+      "mean_air_temp_c": 27.3875312916,
+      "5_year_average": null,
+      "anomaly_c": -0.2916046631,
+      "trend_c": 27.8761637483
+    }
+  ]
+}
