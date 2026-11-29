@@ -16,8 +16,7 @@ const layerSettings = {
         source: "Landsat 8/9 Collection 2 Level-2",
         breaks: [39, 41, 43, 44, 45],
         colors: [
-            "#2563eb","#0d9488","#84cc16","#eab308","#f97316","#dc2626"
-        ]
+            "#2563eb","#0d9488","#84cc16","#eab308","#f97316","#dc2626"]
     },
     
     built: {
