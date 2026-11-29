@@ -69,7 +69,9 @@ function addDistrictInteractions(feature, layer) {
     });
 }
 
-fetch("data/bangkok_districts_2024.geojson")
+fetch("data/bangkok_districts_2024.geojson?v=2", {
+    cache: "no-store"
+})
     .then(response => {
         if (!response.ok) {
             throw new Error("Could not find the GeoJSON file.");
