@@ -4,52 +4,123 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
 
-function getColor(temp) {
-    if (temp < 39) return "#2563eb";
-    if (temp < 41) return "#0d9488";
-    if (temp < 43) return "#84cc16";
-    if (temp < 44) return "#eab308";
-    if (temp < 45) return "#f97316";
-    return "#dc2626";
+let districts = null;
+let activeLayer = "temperature";
+let selectedDistrict = null;
+
+const layerSettings = {
+    temperature: {
+        title: "LAND SURFACE TEMPERATURE",
+        property: "LST_C_mean",
+        unit: "°C",
+        source: "Landsat 8/9 Collection 2 Level-2",
+        breaks: [39, 41, 43, 44, 45],
+        colors: [
+            "#2563eb", "#0d9488", "#84cc16",
+            "#eab308", "#f97316", "#dc2626"
+        ]
+    },
+    
+    built: {
+        title: "BUILT-UP AREA",
+        property: "built_up_pct",
+        unit: "%",
+        source: "Dynamic World V1",
+        breaks: [20, 40, 60, 80],
+        colors: [
+            "#eee5d8", "#d4b89e", "#ba8967",
+            "#995c40", "#713421"
+        ]
+    },
+    
+    trees: {
+        title: "TREE COVER",
+        property: "tree_cover_pct",
+        unit: "%",
+        source: "Dynamic World V1",
+        breaks: [5, 10, 20, 30],
+        colors: [
+            "#e5efdc", "#b4d69d", "#79b66d",
+            "#39864a", "#14532d"
+        ]
+    },
+    
+    vegetation: {
+        title: "OTHER VEGETATION",
+        property: "other_vegetation_pct",
+        unit: "%",
+        source: "Dynamic World V1",
+        breaks: [10, 25, 50, 75],
+        colors: [
+            "#f1f4cf", "#d6e58c", "#afce54",
+            "#78a632", "#456c20"
+        ]
+    },
+    
+    water: {
+        title: "WATER COVERAGE",
+        property: "water_pct",
+        unit: "%",
+        source: "Dynamic World V1",
+        breaks: [2, 5, 10, 25],
+        colors: [
+            "#e0f2fe", "#bae6fd", "#7dd3fc",
+            "#0284c7", "#0c4a6e"
+        ]
+    },
+    
+    ndvi: {
+        title: "NORMALIZED DIFFERENCE VEGETATION INDEX",
+        property: "NDVI_mean",
+        unit: "",
+        source: "Landsat 8/9 Collection 2 Level-2",
+        breaks: [0, 0.1, 0.2, 0.3],
+        colors: [
+            "#a16207", "#e5d7a0", "#d9ed92",
+            "#76b852", "#166534"
+        ]
+    }
+};
+
+function getColor(value) {
+    const settings = layerSettings[activeLayer];
+    if (
+        value === null ||
+        value === undefined ||
+        !Number.isFinite(Number(value))
+    ) {
+        return "#666666";
+    }
+    value = Number(value);
+    for (let i = 0; i < settings.breaks.length; i++) {
+        if (value < settings.breaks[i]) {
+            return settings.colors[i];
+        }
+    }
+    return settings.colors[settings.colors.length - 1];
 }
 
 function formatValue(value, suffix = "") {
-    const number = Number(value);
-    return Number.isFinite(number) ? number.toFixed(2) + suffix : "N/A";
+    if (
+        value === null ||
+        value === undefined ||
+        !Number.isFinite(Number(value))
+    ) {
+        return "N/A";
+    }
+    return Number(value).toFixed(2) + suffix;
 }
 
 function getDistrictName(properties) {
     return properties.district || properties.dname_e || properties.dname || "Unknown district";
 }
 
-function showDistrict(properties) {
-    const name = getDistrictName(properties);
-    const info = document.getElementById("district-info");
-
-    info.innerHTML = `
-        <h3>${name}</h3>
-        <p><strong>Mean daytime surface temperature:</strong>
-            ${formatValue(properties.LST_C_mean, " °C")}</p>
-        <p><strong>Built-up area:</strong>
-            ${formatValue(properties.built_up_pct, "%")}</p>
-        <p><strong>Tree cover:</strong>
-            ${formatValue(properties.tree_cover_pct, "%")}</p>
-        <p><strong>Other vegetation:</strong>
-            ${formatValue(properties.other_vegetation_pct, "%")}</p>
-        <p><strong>Water:</strong>
-            ${formatValue(properties.water_pct, "%")}</p>
-        <p><strong>Land-cover classification coverage:</strong>
-            ${formatValue(properties.classified_coverage_pct, "%")}</p>
-        <p><strong>Mean NDVI:</strong>
-            ${formatValue(properties.NDVI_mean)}</p>
-    `;
-}
-
 function styleDistrict(feature) {
-    const temp = Number(feature.properties.LST_C_mean);
-
+    const settings = layerSettings[activeLayer];
     return {
-        fillColor: getColor(temp),
+        fillColor: getColor(
+            feature.properties[settings.property]
+        ),
         weight: 1,
         opacity: 1,
         color: "#aab0a9",
@@ -57,74 +128,165 @@ function styleDistrict(feature) {
     };
 }
 
-function addDistrictInteractions(feature, layer) {
-    const name = getDistrictName(feature.properties);
+function showDistrict(properties) {
+    const info = document.getElementById("district-info");
+    info.innerHTML = `
+        <h3>${getDistrictName(properties)}</h3>
+        <p><strong>Mean daytime surface temperature:</strong>${formatValue(properties.LST_C_mean, " °C")}</p>
+        <p><strong>Built-up area:</strong>${formatValue(properties.built_up_pct, "%")}</p>
+        <p><strong>Tree cover:</strong>${formatValue(properties.tree_cover_pct, "%")}</p>
+        <p><strong>Other vegetation:</strong>${formatValue(properties.other_vegetation_pct, "%")}</p>
+        <p><strong>Water coverage:</strong>${formatValue(properties.water_pct, "%")}</p>
+        <p><strong>Bare land:</strong>${formatValue(properties.bare_land_pct, "%")}</p>
+        <p><strong>Mean NDVI:</strong>${formatValue(properties.NDVI_mean)}</p>
+        <p><strong>Land-cover classification coverage:</strong>${formatValue(properties.classified_coverage_pct, "%")}</p>
+        <p style="margin-top:12px;font-size:11px;">Land-cover percentages refer to classified pixels, not necessarily the entire district area.</p>
+    `;
+}
 
-    layer.bindTooltip(name, {
+function updateTooltip(layer) {
+    const properties = layer.feature.properties;
+    const settings = layerSettings[activeLayer];
+    layer.setTooltipContent(
+        getDistrictName(properties) + ": " +
+        formatValue(
+            properties[settings.property],
+            settings.unit
+        )
+    );
+}
+
+function addDistrictInteractions(feature, layer) {
+    layer.bindTooltip("", {
         sticky: true
     });
-
+    updateTooltip(layer);
+    layer.on("mouseover", function () {
+        this.setStyle({
+            weight: 2,
+            color: "#ffffff",
+            fillOpacity: 0.9
+        });
+    });
+    layer.on("mouseout", function () {
+        if (selectedDistrict !== this) {
+            districts.resetStyle(this);
+        }
+    });
     layer.on("click", function () {
+        if (selectedDistrict) {
+            districts.resetStyle(selectedDistrict);
+        }
+        selectedDistrict = this;
+        this.setStyle({
+            weight: 3,
+            color: "#ffffff",
+            fillOpacity: 0.9
+        });
+        this.bringToFront();
         showDistrict(feature.properties);
     });
 }
 
-fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
-    cache: "no-store"
-})
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Could not find the GeoJSON file.");
-        }
-        return response.json();
-    })
-    .then(data => {
-        const districts = L.geoJSON(data, {
-            style: styleDistrict,
-            onEachFeature: addDistrictInteractions
-        }).addTo(map);
-
-        map.fitBounds(districts.getBounds());
-
-        document.getElementById("district-info").innerHTML =
-            "<p>Select a district on the map to inspect its data.</p>";
-    })
-    .catch(error => {
-        console.error(error);
-
-        document.getElementById("district-info").innerHTML =
-            "<p>Could not load district data. Check that the GeoJSON file exists at <code>data/bangkok_districts_2024.geojson</code>.</p>";
-    });
-
-const legend = L.control({ position: "bottomright" });
+const legend = L.control({
+    position: "bottomright"
+});
 
 legend.onAdd = function () {
-    const div = L.DomUtil.create("div", "map-legend");
+    this._div = L.DomUtil.create("div", "map-legend");
+    this.update();
+    return this._div;
+};
 
-    const ranges = [
-        ["#2563eb", "Below 39°C"],
-        ["#0d9488", "39–41°C"],
-        ["#84cc16", "41–43°C"],
-        ["#eab308", "43–44°C"],
-        ["#f97316", "44–45°C"],
-        ["#dc2626", "45°C and above"]
-    ];
-
-    div.innerHTML = "<strong>Mean surface temperature</strong>";
-
-    ranges.forEach(([color, label]) => {
-        div.innerHTML += `
+legend.update = function () {
+    const settings = layerSettings[activeLayer];
+    const breaks = settings.breaks;
+    const unit = settings.unit;
+    let html = `<strong>${settings.title}</strong>`;
+    settings.colors.forEach((color, i) => {
+        let label;
+        if (i === 0) {
+            label = `Below ${breaks[0]}${unit}`;
+        } else if (i === settings.colors.length - 1) {
+            label = `${breaks[i - 1]}${unit} and above`;
+        } else {
+            label = `${breaks[i - 1]}–${breaks[i]}${unit}`;
+        }
+        html += `
             <div>
                 <span style="background:${color}"></span>
                 ${label}
             </div>
         `;
     });
-
-    return div;
+    
+    html += `<div><span style="background:#666666"></span>No data</div>`;
+    this._div.innerHTML = html;
 };
 
 legend.addTo(map);
+
+function switchLayer(layerName) {
+    if (!layerSettings[layerName]) return;
+    activeLayer = layerName;
+    const settings = layerSettings[layerName];
+    document.getElementById("map-layer-title").textContent = settings.title;
+    document.getElementById("map-source").textContent = "Source: " + settings.source;
+    document.getElementById("map-unit").textContent = settings.unit ? "Unit: " + settings.unit : "Unitless";
+    document.querySelectorAll(".layer-button").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.layer === layerName
+        );
+    });
+    
+    if (districts) {
+        districts.setStyle(styleDistrict);
+        districts.eachLayer(updateTooltip);
+        if (selectedDistrict) {
+            selectedDistrict.setStyle({
+                weight: 3,
+                color: "#ffffff",
+                fillOpacity: 0.9
+            });
+            selectedDistrict.bringToFront();
+        }
+    }
+    legend.update();
+}
+
+document.querySelectorAll(".layer-button").forEach(button => {
+    button.addEventListener("click", () => {
+        switchLayer(button.dataset.layer);
+    });
+});
+
+fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
+    cache: "no-store"
+})
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (!data.features || data.features.length !== 50) {
+            throw new Error("Expected 50 district features");
+        }
+        districts = L.geoJSON(data, {
+            style: styleDistrict,
+            onEachFeature: addDistrictInteractions
+        }).addTo(map);
+        map.fitBounds(districts.getBounds());
+        document.getElementById("district-info").textContent =
+            "Select a district on the map to inspect its data.";
+    })
+    .catch(error => {
+        console.error("District map error:", error);
+        document.getElementById("district-info").textContent =
+            "Unable to load district data: " + error.message;
+    });
 
 function signedTemperature(value) {
     return (value > 0 ? "+" : "") + value.toFixed(2) + "°C";
