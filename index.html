@@ -61,8 +61,41 @@
         <span>Unit: °C</span>
       </div>
     </div>
-      <div id="district-info" class="district-info">
-        <p>Select a district on the map to inspect its data.</p>
+      <div class="ranking-panel">
+        <div class="ranking-header">
+          <div>
+            <p class="eyebrow">DISTRICT COMPARISON</p>
+            <h3>District rankings.</h3>
+          </div>
+          <div class="ranking-controls">
+            <select id="ranking-metric">
+              <option value="temperature">Surface temperature</option>
+              <option value="built">Built-up area</option>
+              <option value="trees">Tree cover</option>
+              <option value="vegetation">Other vegetation</option>
+              <option value="water">Water coverage</option>
+              <option value="ndvi">NDVI</option>
+            </select>
+            <select id="ranking-order">
+              <option value="desc">Highest first</option>
+              <option value="asc">Lowest first</option>
+            </select>
+          </div>
+        </div>
+        <div class="ranking-table-container">
+          <table class="ranking-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>District</th>
+                <th id="ranking-value-title">Temperature</th>
+                <th>Relative value</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+        <p class="ranking-note">Select a district to locate it on the map. Bars are scaled to the observed district range.</p>
       </div>
     </section>
     <section class="section" id="history">
