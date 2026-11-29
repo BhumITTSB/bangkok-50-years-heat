@@ -60,9 +60,60 @@
       <p class="eyebrow">02 / HISTORICAL ANALYSIS</p>
       <h2>Five decades of change.</h2>
       <p class="section-description">Historical air temperature trends across Bangkok, using ERA5-Land climate data. </p>
-      <div class="placeholder-panel">
-        <p>HISTORICAL TEMPERATURE VISUALIZATION</p>
-        <span>Historical dataset integration coming next.</span>
+      <div class="history-stats">
+        <div class="stat-card">
+          <span>FITTED TEMPERATURE CHANGE</span>
+          <h3 id="total-warming">—</h3>
+          <p>1976–2025</p>
+        </div>
+        <div class="stat-card">
+          <span>WARMING PER DECADE</span>
+          <h3 id="decade-warming">—</h3>
+          <p>Linear regression estimate</p>
+        </div>
+        <div class="stat-card">
+          <span>REFERENCE TEMPERATURE</span>
+          <h3 id="baseline-temp">—</h3>
+          <p>1991–2020 average</p>
+        </div>
+      </div>
+      <div class="history-panel">
+        <div class="map-header">
+          <span>ANNUAL MEAN AIR TEMPERATURE</span>
+          <span>1976 — 2025</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="temperature-chart"></canvas>
+        </div>
+        <div class="year-controls">
+          <div class="year-display">
+            <div>
+              <span>SELECTED YEAR</span>
+              <h3 id="selected-year">2025</h3>
+            </div>
+            <div>
+              <span>ANNUAL TEMPERATURE</span>
+              <h3 id="selected-temp">—</h3>
+            </div>
+            <div>
+              <span>TEMPERATURE ANOMALY</span>
+              <h3 id="selected-anomaly">—</h3>
+            </div>
+          </div>
+          <input type="range" id="year-slider" min="1976" max="2025" value="2025" step="1" aria-label="Select year">
+          <div class="slider-labels">
+            <span>1976</span>
+            <span>1985</span>
+            <span>1995</span>
+            <span>2005</span>
+            <span>2015</span>
+            <span>2025</span>
+          </div>
+        </div>
+        <div class="map-footer">
+          <span>Source: ERA5-Land · 2m air temperature</span>
+          <span>Unit: °C</span>
+        </div>
       </div>
     </section>
     <section class="section" id="methodology">
