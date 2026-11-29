@@ -262,6 +262,7 @@ fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
             onEachFeature: addDistrictInteractions
         }).addTo(map);
         map.fitBounds(districts.getBounds());
+        renderRankings();
         document.getElementById("district-info").textContent =
             "Select a district on the map to inspect its data.";
     })
@@ -448,3 +449,69 @@ async function loadTemperatureHistory() {
 }
 
 loadTemperatureHistory();
+
+function renderRankings() {
+    if (!districts) return;
+    const metric = document.getElementById("ranking-metric").value;
+    const order = document.getElementById("ranking-order").value;
+    const settings = layerSettings[metric];
+    const records = [];
+    districts.eachLayer(layer => {
+        const properties = layer.feature.properties;
+        const rawValue = properties[settings.property];
+        if (rawValue === null || rawValue === undefined || !Number.isFinite(Number(rawValue))) return;
+        records.push({
+            name: getDistrictName(properties),
+            value: Number(rawValue),
+            layer: layer
+        });
+    });
+    records.sort((a, b) =>
+        order === "desc"
+        ? b.value - a.value
+        : a.value - b.value
+    );
+    const values = records.map(record => record.value);
+    const minimum = Math.min(...values);
+    const maximum = Math.max(...values);
+    document.getElementById("ranking-value-title").textContent = settings.title;
+    const tbody = document.getElementById("ranking-body");
+    tbody.innerHTML = "";
+    records.forEach((record, index) => {
+        const width = maximum === minimum
+            ? 100
+            : (record.value - minimum) / (maximum - minimum) * 100;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+        <td>${String(index + 1).padStart(2, "0")}</td>
+        <td>${record.name}</td>
+        <td>${formatValue(record.value, settings.unit)}</td>
+        <td>
+        <div class="ranking-bar-track">
+        <div class="ranking-bar" style="width:${width}%">
+        </div>
+        </div>
+        </td>
+        `;
+        
+        row.addEventListener("click", () => {
+            switchLayer(metric);
+            record.layer.fire("click");
+            map.fitBounds(record.layer.getBounds(), {
+                padding: [40, 40],
+                maxZoom: 13
+            });
+            document.getElementById("map").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+        tbody.appendChild(row);
+    });
+}
+
+document.getElementById("ranking-metric")
+    .addEventListener("change", renderRankings);
+
+document.getElementById("ranking-order")
+    .addEventListener("change", renderRankings);
