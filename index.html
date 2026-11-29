@@ -42,16 +42,27 @@
         <p class="section-description">aExplore differences in daytime land surface temperature across Bangkok's 50 districts. </p>
       </div>
       <div class="map-panel">
+        <div class="layer-controls">
+          <button class="layer-button active" data-layer="temperature">Surface temperature</button>
+          <button class="layer-button" data-layer="built">Built-up area</button>
+          <button class="layer-button" data-layer="trees">Tree cover</button>
+          <button class="layer-button" data-layer="vegetation">Other vegetation</button>
+          <button class="layer-button" data-layer="water">Water coverage</button>
+          <button class="layer-button" data-layer="ndvi">NDVI</button>
+        </div>
         <div class="map-header">
-          <span>LAND SURFACE TEMPERATURE</span>
+          <span id="map-layer-title">LAND SURFACE TEMPERATURE</span>
           <span>MARCH – MAY 2024</span>
         </div>
-        <div id="map"></div>
-        <div class="map-footer">
-          <span>Source: Landsat 8/9 Collection 2 Level-2</span>
-          <span>Unit: °C</span>
-        </div>
+        <span>LAND SURFACE TEMPERATURE</span>
+        <span>MARCH – MAY 2024</span>
       </div>
+      <div id="map"></div>
+      <div class="map-footer">
+        <span>Source: Landsat 8/9 Collection 2 Level-2</span>
+        <span>Unit: °C</span>
+      </div>
+    </div>
       <div id="district-info" class="district-info">
         <p>Select a district on the map to inspect its data.</p>
       </div>
@@ -111,8 +122,8 @@
           </div>
         </div>
         <div class="map-footer">
-          <span>Source: ERA5-Land · 2m air temperature</span>
-          <span>Unit: °C</span>
+          <span id="map-source">Source: Landsat 8/9 Collection 2 Level-2</span>
+          <span id="map-unit">Unit: °C</span>
         </div>
       </div>
     </section>
@@ -144,7 +155,7 @@
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 
 </html>
