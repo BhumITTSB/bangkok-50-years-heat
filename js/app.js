@@ -69,7 +69,7 @@ function addDistrictInteractions(feature, layer) {
     });
 }
 
-fetch("data/bangkok_districts_2024.geojson?v=2", {
+fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
     cache: "no-store"
 })
     .then(response => {
