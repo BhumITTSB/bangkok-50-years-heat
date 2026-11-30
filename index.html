@@ -239,23 +239,164 @@
     </section>
     <section class="section" id="methodology">
       <p class="eyebrow">4. METHODOLOGY</p>
-      <h2>Understanding the data.</h2>
-      <div class="method-grid">
-        <article>
-          <span>1.</span>
-          <h3>Air temperature</h3>
-          <p>ERA5-Land monthly climate data is used to examine long-term atmospheric temperature. </p>
+      <h2>Behind the research.</h2>
+      <p class="findings-intro">This project combines historical climate reanalysis, satellite observations and land-cover classifications to investigate Bangkok's thermal environment across multiple temporal and spatial scales. </p>
+      <div class="methodology-grid">
+        <article class="methodology-card">
+          <span class="methodology-tag">1. CLIMATE DATA</span>
+          <h3>ERA5-Land</h3>
+          <div class="dataset-id">ECMWF/ERA5_LAND/MONTHLY_AGGR</div>
+          <dl class="dataset-specs">
+            <dt>Provider</dt>
+            <dd>ECMWF / Copernicus</dd>
+            <dt>Study period</dt>
+            <dd>1976–2025</dd>
+            <dt>Spatial resolution</dt>
+            <dd>Approximately 9 km</dd>
+            <dt>Variable</dt>
+            <dd>2-metre air temperature</dd>
+          </dl>
+          <h4>Processing method</h4>
+          <p>Monthly temperature estimates were aggregated into annual means over the Bangkok study area. Temperatures were converted from Kelvin to Celsius. Linear regression was applied to estimate the long-term warming trend, alongside a five-year moving average and a 1991–2020 reference period. </p>
+          <div class="method-equation">T(°C) = T(K) − 273.15</div>
+          <a class="dataset-link" href="https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_MONTHLY_AGGR" target="_blank" rel="noopener noreferrer">Dataset documentation ↗</a>
         </article>
-        <article>
-          <span>2.</span>
-          <h3>Surface temperature</h3>
-          <p>Landsat satellite observations are used to investigate spatial differences in daytime land surface temperature. </p>
+        <article class="methodology-card">
+          <span class="methodology-tag">2. SATELLITE DATA</span>
+          <h3>Landsat 8 &amp; 9</h3>
+          <div class="dataset-id">LANDSAT / COLLECTION 2 / LEVEL 2</div>
+          <dl class="dataset-specs">
+            <dt>Provider</dt>
+            <dd>USGS / NASA</dd>
+            <dt>Study period</dt>
+            <dd>March–May 2024</dd>
+            <dt>Output pixel size</dt>
+            <dd>30 m</dd>
+            <dt>Native thermal resolution</dt>
+            <dd>100 m</dd>
+          </dl>
+          <h4>Processing method</h4>
+          <p>Quality-assurance masks were applied to remove invalid observations, clouds and cloud shadows. Surface temperatures were calculated using the ST_B10 scaling coefficients. A median composite was generated from valid daytime observations, and district statistics were calculated at a 100 meter analysis scale. </p>
+          <div class="method-equation">LST = DN × 0.00341802 + 149 − 273.15</div>
+          <a class="dataset-link" href="https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2" target="_blank" rel="noopener noreferrer">Dataset documentation ↗</a>
         </article>
-        <article>
-          <span>3.</span>
-          <h3>Land cover</h3>
-          <p>Dynamic World classifications are used to examine built-up areas, vegetation and water. </p>
+        <article class="methodology-card">
+          <span class="methodology-tag">3. LAND COVER</span>
+          <h3>Dynamic World V1</h3>
+          <div class="dataset-id">GOOGLE/DYNAMICWORLD/V1</div>
+          <dl class="dataset-specs">
+            <dt>Provider</dt>
+            <dd>Google / World Resources Institute</dd>
+            <dt>Study period</dt>
+            <dd>March–May 2024</dd>
+            <dt>Spatial resolution</dt>
+            <dd>10 m</dd>
+            <dt>Confidence threshold</dt>
+            <dd>50%</dd>
+          </dl>
+          <h4>Processing method</h4>
+          <p>Observations with a maximum class probability below 50% were excluded. A mode composite was generated from the remaining classifications. Land-cover areas were aggregated by district, with grass, crops, shrubland and flooded vegetation grouped as other vegetation. </p>
+          <div class="method-equation">Coverage (%) = Class area ÷ Classified area × 100</div>
+          <a class="dataset-link" href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1" target="_blank" rel="noopener noreferrer">Dataset documentation ↗</a>
         </article>
+        <article class="methodology-card">
+          <span class="methodology-tag">4. VEGETATION INDEX</span>
+          <h3>NDVI</h3>
+          <div class="dataset-id">NORMALIZED DIFFERENCE VEGETATION INDEX</div>
+          <dl class="dataset-specs">
+            <dt>Source</dt>
+            <dd>Landsat 8/9 surface reflectance</dd>
+            <dt>Near-infrared band</dt>
+            <dd>SR_B5</dd>
+            <dt>Red band</dt>
+            <dd>SR_B4</dd>
+            <dt>Theoretical range</dt>
+            <dd>−1 to +1</dd>
+          </dl>
+          <h4>Processing method</h4>
+          <p>Red and near-infrared reflectance values were converted using the Landsat surface reflectance scaling coefficients. NDVI was calculated from the scaled reflectance bands and compared with surface temperature at multiple spatial scales. </p>
+          <div class="method-equation">Reflectance = DN × 0.0000275 − 0.2</div>
+          <div class="method-equation">NDVI = (NIR − Red) ÷ (NIR + Red)</div>
+          <a class="dataset-link" href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index" target="_blank" rel="noopener noreferrer">NDVI documentation ↗</a>
+        </article>
+      </div>
+      <div class="research-workflow">
+        <p class="eyebrow">RESEARCH WORKFLOW</p>
+        <h3>From observation to visualization.</h3>
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <span>1.</span>
+            <h4>Acquisition</h4>
+            <p>Climate datasets, satellite imagery and administrative district boundaries. </p>
+          </div>
+          <div class="workflow-step">
+            <span>2.</span>
+            <h4>Processing</h4>
+            <p>Quality masking, unit conversion, temporal compositing and spatial aggregation. </p>
+          </div>
+          <div class="workflow-step">
+            <span>3.</span>
+            <h4>Analysis</h4>
+            <p>Linear regression, Pearson correlation and district-level comparisons. </p>
+          </div>
+          <div class="workflow-step">
+            <span>4.</span>
+            <h4>Visualization</h4>
+            <p>Interactive maps, statistical charts and district-level data exploration. </p>
+          </div>
+        </div>
+      </div>
+      <div class="limitations-panel">
+        <p class="eyebrow">SCIENTIFIC LIMITATIONS</p>
+        <h3>Understanding the boundaries of the research.</h3>
+        <div class="limitations-list">
+          <details open>
+            <summary>Air temperature versus surface temperature</summary>
+            <p>ERA5-Land estimates atmospheric temperature approximately two metres above the ground, whereas Landsat measures land surface temperature. These variables describe different physical properties and should not be directly equated. </p>
+          </details>
+          <details>
+            <summary>Spatial resolution and administrative boundaries</summary>
+            <p>ERA5-Land is too coarse to reliably resolve individual Bangkok districts. Historical climate analysis uses a province-level study boundary, while district analysis uses 50 administrative district polygons. Landsat's 30-metre output does not represent independent thermal measurements at that resolution. </p>
+          </details>
+          <details>
+            <summary>Seasonal and temporal representation</summary>
+            <p>The satellite analysis represents daytime observations during March–May 2024. It does not represent annual average temperatures or nighttime urban heat. Individual composite pixels may originate from different observation dates. </p>
+          </details>
+          <details>
+            <summary>Land-cover classification uncertainty</summary>
+            <p>Dynamic World classifications are probabilistic estimates rather than direct ground surveys. Classified coverage varies between districts. Reported land-cover percentages describe classified areas rather than entire district areas. Small deviations from a total of 100% may occur during spatial aggregation. </p>
+          </details>
+          <details>
+            <summary>Spatial aggregation and correlation</summary>
+            <p>Relationships between environmental variables depend on the spatial scale of analysis. District averages can conceal local variation, and neighbouring observations may not be statistically independent. District correlations are descriptive and do not establish causation. </p>
+          </details>
+          <details>
+            <summary>Coastal influence and sensitivity analysis</summary>
+            <p>Bang Khun Thian contains substantial coastal and water-influenced environments. An optional sensitivity analysis examines how excluding this district changes the observed correlations. The primary analysis retains all 50 districts. </p>
+          </details>
+          <details>
+            <summary>Long-term warming attribution</summary>
+            <p>The historical temperature trend does not independently distinguish global climate change from local urbanization or other influences. The linear regression summarizes the observed trend, while temporal autocorrelation may affect statistical significance estimates. </p>
+          </details>
+        </div>
+      </div>
+      <div class="research-tools">
+        <p class="eyebrow">TECHNOLOGIES USED</p>
+        <div class="technology-tags">
+          <span>Google Earth Engine</span>
+          <span>Google Colab</span>
+          <span>Python</span>
+          <span>Pandas</span>
+          <span>GeoPandas</span>
+          <span>NumPy</span>
+          <span>SciPy</span>
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Leaflet.js</span>
+          <span>Chart.js</span>
+          <span>GitHub Pages</span>
+        </div>
       </div>
     </section>
   </main>
