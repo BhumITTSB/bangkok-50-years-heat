@@ -192,6 +192,45 @@
           <div class="finding-meta">PIXEL-LEVEL VS. 500M AGGREGATION</div>
         </article>
       </div>
+      <div class="correlation-panel">
+        <div class="correlation-header">
+          <div>
+            <p class="eyebrow">INTERACTIVE ANALYSIS</p>
+            <h3>Exploring environmental relationships.</h3>
+          </div>
+          <select id="correlation-metric">
+            <option value="ndvi">NDVI</option>
+            <option value="built">Built-up area</option>
+            <option value="trees">Tree cover</option>
+            <option value="vegetation">Other vegetation</option>
+            <option value="water">Water coverage</option>
+          </select>
+        </div>
+        <div class="correlation-stats">
+          <div>
+            <span>PEARSON CORRELATION</span>
+            <h3 id="correlation-r">-</h3>
+          </div>
+          <div>
+            <span>R²</span>
+            <h3 id="correlation-r2">-</h3>
+          </div>
+          <div>
+            <span>DISTRICTS INCLUDED</span>
+            <h3 id="correlation-n">-</h3>
+          </div>
+        </div>
+        <div class="correlation-chart-container">
+          <canvas id="correlation-chart"></canvas>
+        </div>
+        <label class="correlation-checkbox"><input type="checkbox" id="exclude-coast">Exclude Bang Khun Thian</label>
+        <p id="correlation-interpretation" class="correlation-interpretation"></p>
+        <p class="correlation-note">Each point represents one district. Land-cover percentages are calculated relative to classified pixels. Correlation does not imply causation. </p>
+        <div class="map-footer">
+          <span>Sources: Landsat 8/9 and Dynamic World V1</span>
+          <span>March–May 2024</span>
+        </div>
+      </div>
       <div class="research-conclusion">
         <p class="eyebrow">OVERALL INTERPRETATION</p>
         <h3>Urban heat is a complex environmental phenomenon. </h3>
