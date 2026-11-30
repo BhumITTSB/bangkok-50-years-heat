@@ -263,6 +263,7 @@ fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
         }).addTo(map);
         map.fitBounds(districts.getBounds());
         renderRankings();
+        renderCorrelation();
         document.getElementById("district-info").textContent =
             "Select a district on the map to inspect its data.";
     })
@@ -515,3 +516,204 @@ document.getElementById("ranking-metric")
 
 document.getElementById("ranking-order")
     .addEventListener("change", renderRankings);
+
+let correlationChart = null;
+
+function calculateCorrelation(points) {
+    const n = points.length;
+    if (n < 2) return null;
+    const meanX = points.reduce((sum, p) => sum + p.x, 0) / n;
+    const meanY = points.reduce((sum, p) => sum + p.y, 0) / n;
+    let covariance = 0;
+    let varianceX = 0;
+    let varianceY = 0;
+    points.forEach(p => {
+        const dx = p.x - meanX;
+        const dy = p.y - meanY;
+        covariance += dx * dy;
+        varianceX += dx * dx;
+        varianceY += dy * dy;
+    });
+    if (varianceX === 0 || varianceY === 0) {
+        return null;
+    }
+    const r = Math.max(-1, Math.min(1,
+        covariance / Math.sqrt(varianceX * varianceY)
+    ));
+    const slope = covariance / varianceX;
+    const intercept = meanY - slope * meanX;
+    return {
+        r,
+        r2: r * r,
+        slope,
+        intercept,
+        n
+    };
+}
+
+function interpretCorrelation(r) {
+    const magnitude = Math.abs(r);
+    if (magnitude < 0.1) {
+        return "There is almost no linear correlation " + "between the selected variable and surface " + "temperature in this district-level dataset.";
+    }
+    let strength;
+    if (magnitude < 0.3) {
+        strength = "weak";
+    } else if (magnitude < 0.5) {
+        strength = "moderate";
+    } else if (magnitude < 0.7) {
+        strength = "moderately strong";
+    } else {
+        strength = "strong";
+    }
+    const direction = r > 0 ? "positive" : "negative";
+    return `A ${strength} ${direction} linear correlation ` + `is observed across the selected districts. ` + `This association does not establish causation.`;
+}
+
+function renderCorrelation() {
+    if (!districts) return;
+    const metric = document.getElementById("correlation-metric").value;
+    const excludeCoast = document.getElementById("exclude-coast").checked;
+    const settings = layerSettings[metric];
+    const points = [];
+    districts.eachLayer(layer => {
+        const p = layer.feature.properties;
+        const name = getDistrictName(p);
+        const normalizedName = name
+            .toLowerCase()
+            .replace(/[^a-z]/g, "");
+        if (excludeCoast && (normalizedName === "bangkhunthian" || normalizedName === "bangkhunthain")) {
+            return;
+        }
+        const rawX = p[settings.property];
+        const rawY = p.LST_C_mean;
+        if (rawX === null || rawX === undefined || rawY === null || rawY === undefined) return;
+        const x = Number(rawX);
+        const y = Number(rawY);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+            return;
+        }
+        points.push({
+            x,
+            y,
+            district: name
+        });
+    });
+    const stats = calculateCorrelation(points);
+    if (correlationChart) {
+        correlationChart.destroy();
+        correlationChart = null;
+    }
+    document.getElementById("correlation-n").textContent = points.length;
+    document.getElementById("correlation-r").textContent = stats ? stats.r.toFixed(3) : "N/A";
+    document.getElementById("correlation-r2").textContent = stats ? stats.r2.toFixed(3) : "N/A";
+    document.getElementById("correlation-interpretation").textContent = stats ? interpretCorrelation(stats.r) : "Correlation cannot be calculated.";
+    const minX = Math.min(...points.map(p => p.x));
+    const maxX = Math.max(...points.map(p => p.x));
+    const trend = stats ? [
+        {
+            x: minX,
+            y: stats.slope * minX + stats.intercept
+        },
+        {
+            x: maxX,
+            y: stats.slope * maxX + stats.intercept
+        }
+    ] : [];
+    const xTitle = settings.title + (settings.unit ? ` (${settings.unit})` : "");
+    correlationChart = new Chart(
+        document.getElementById("correlation-chart"),
+        {
+            type: "scatter",
+
+            data: {
+                datasets: [
+                    {
+                        label: "Bangkok districts",
+                        data: points,
+                        backgroundColor: "rgba(232,164,91,0.75)",
+                        borderColor: "#e8a45b",
+                        pointRadius: 5,
+                        pointHoverRadius: 8
+                    },
+                    {
+                        type: "line",
+                        label: "Linear regression",
+                        data: trend,
+                        borderColor: "#83b9a2",
+                        borderWidth: 2,
+                        borderDash: [6, 5],
+                        pointRadius: 0,
+                        tension: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#929b92"
+                        }
+                    },
+                    tooltip: {
+                        filter: item =>
+                            item.datasetIndex === 0,
+
+                        callbacks: {
+                            title: items =>
+                                items[0].raw.district,
+                            label: context => [
+                                settings.title + ": " +
+                                formatValue(
+                                    context.raw.x,
+                                    settings.unit
+                                ),
+                                "Surface temperature: " +
+                                context.raw.y.toFixed(2) +
+                                "°C"
+                            ]
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        type: "linear",
+                        title: {
+                            display: true,
+                            text: xTitle,
+                            color: "#929b92"
+                        },
+                        ticks: {
+                            color: "#929b92"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.06)"
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: "Mean surface temperature (°C)",
+                            color: "#929b92"
+                        },
+                        ticks: {
+                            color: "#929b92",
+                            callback: value => value + "°C"
+                        },
+                        grid: {
+                            color: "rgba(255,255,255,0.06)"
+                        }
+                    }
+                }
+            }
+        }
+    );
+}
+
+document.getElementById("correlation-metric")
+    .addEventListener("change", renderCorrelation);
+
+document.getElementById("exclude-coast")
+    .addEventListener("change", renderCorrelation);
