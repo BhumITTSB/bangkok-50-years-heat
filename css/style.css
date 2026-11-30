@@ -655,3 +655,8 @@ footer {
         font-size: 11px;
     }
 }
+
+.ranking-table-container {
+    scrollbar-width: thin;
+    scrollbar-color: #59635b var(--surface);
+}
