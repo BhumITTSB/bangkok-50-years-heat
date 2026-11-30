@@ -891,3 +891,211 @@ footer {
         height: 320px;
     }
 }
+
+.methodology-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.methodology-card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.methodology-tag {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.methodology-card h3 {
+    font-size: 32px;
+    letter-spacing: -1.2px;
+    margin-top: 20px;
+}
+
+.dataset-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin: 10px 0 25px;
+    overflow-wrap: anywhere;
+}
+
+.dataset-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.dataset-specs dt, .dataset-specs dd {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.dataset-specs dt {
+    color: var(--muted);
+}
+
+.dataset-specs dd {
+    text-align: right;
+    margin: 0;
+}
+
+.methodology-card h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.methodology-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.method-equation {
+    padding: 18px;
+    margin-bottom: 12px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.dataset-link {
+    display: block;
+    padding-top: 20px;
+    margin-top: auto;
+    color: var(--accent);
+    font-size: 12px;
+}
+
+.dataset-link:hover {
+    text-decoration: underline;
+}
+
+.research-workflow, .limitations-panel, .research-tools {
+    margin-top: 24px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.research-workflow .eyebrow, .limitations-panel .eyebrow, .research-tools .eyebrow {
+    margin-bottom: 12px;
+}
+
+.research-workflow h3, .limitations-panel h3 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+}
+
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.workflow-step {
+    padding: 20px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+}
+
+.workflow-step span {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.workflow-step h4 {
+    margin: 15px 0 10px;
+    font-size: 16px;
+}
+
+.workflow-step p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.limitations-list {
+    margin-top: 25px;
+}
+
+.limitations-list details {
+    border-bottom: 1px solid var(--border);
+}
+
+.limitations-list summary {
+    padding: 20px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.limitations-list summary:hover, .limitations-list details[open] summary {
+    color: var(--accent);
+}
+
+.limitations-list details p {
+    padding: 0 0 20px 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 900px;
+}
+
+.technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.technology-tags span {
+    padding: 8px 14px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .workflow-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .methodology-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .methodology-card, .research-workflow, .limitations-panel, .research-tools {
+        padding: 22px;
+    }
+    
+    .methodology-card h3 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 400px) {
+    .workflow-grid {
+        grid-template-columns: 1fr;
+    }
+}
