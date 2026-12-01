@@ -717,3 +717,111 @@ document.getElementById("correlation-metric")
 
 document.getElementById("exclude-coast")
     .addEventListener("change", renderCorrelation);
+
+async function renderHeroDistrictMap() {
+    const svg = document.getElementById("hero-district-map");
+    if (!svg) return;
+    try {
+        const response = await fetch("data/bangkok_districts_2024.geojson");
+        if (!response.ok) {
+            throw new Error("Hero map data unavailable");
+        }
+        const geojson = await response.json();
+        const features = geojson.features;
+        const polygons = [];
+        features.forEach(feature => {
+            const geometry = feature.geometry;
+            if (!geometry) return;
+            if (geometry.type === "Polygon") {
+                polygons.push({
+                    rings: geometry.coordinates,
+                    properties: feature.properties
+                });
+            }
+            if (geometry.type === "MultiPolygon") {
+                geometry.coordinates.forEach(polygon => {
+                    polygons.push({
+                        rings: polygon,
+                        properties: feature.properties
+                    });
+                });
+            }
+        });
+        const longitudeScale = Math.cos(13.7563 * Math.PI / 180);
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        polygons.forEach(polygon => {
+            polygon.rings.forEach(ring => {
+                ring.forEach(([longitude, latitude]) => {
+                    const x = longitude * longitudeScale;
+                    const y = latitude;
+                    minX = Math.min(minX, x);
+                    maxX = Math.max(maxX, x);
+                    minY = Math.min(minY, y);
+                    maxY = Math.max(maxY, y);
+                });
+            });
+        });
+        const size = 600;
+        const padding = 25;
+        const width = maxX - minX;
+        const height = maxY - minY;
+        const scale = Math.min(
+            (size - padding * 2) / width,
+            (size - padding * 2) / height
+        );
+        const offsetX = (size - width * scale) / 2;
+        const offsetY = (size - height * scale) / 2;
+        function project(longitude, latitude) {
+            return [
+                (longitude * longitudeScale - minX) * scale + offsetX,
+                (maxY - latitude) * scale + offsetY
+            ];
+        }
+        function heroColor(temperature) {
+            if (temperature == null || !Number.isFinite(Number(temperature))) {
+                return "#454b45";
+            }
+            if (temperature < 39) return "#344f55";
+            if (temperature < 41) return "#53695b";
+            if (temperature < 43) return "#88754a";
+            if (temperature < 44) return "#b8894e";
+            if (temperature < 45) return "#db934e";
+            return "#efad64";
+        }
+        svg.replaceChildren();
+        const fragment = document.createDocumentFragment();
+        polygons.forEach(polygon => {
+            const path = document.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "path"
+            );
+            const pathData = polygon.rings.map(ring => {
+                return ring.map((coordinate, index) => {
+                    const [x, y] = project(
+                        coordinate[0],
+                        coordinate[1]
+                    );
+                    return `${index === 0 ? "M" : "L"}
+                            ${x.toFixed(2)}
+                            ${y.toFixed(2)}`;
+                }).join(" ") + " Z";
+            }).join(" ");W
+            path.setAttribute("d", pathData);
+            path.setAttribute("class", "hero-district");
+            path.setAttribute("fill-rule", "evenodd");
+            path.setAttribute(
+                "fill",
+                heroColor(polygon.properties.LST_C_mean)
+            );
+            fragment.appendChild(path);
+        });
+        svg.appendChild(fragment);
+    } catch (error) {
+        console.error("Hero map:", error);
+    }
+}
+
+renderHeroDistrictMap();
