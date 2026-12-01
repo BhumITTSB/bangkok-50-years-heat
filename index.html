@@ -254,7 +254,7 @@
             <dt>Spatial resolution</dt>
             <dd>Approximately 9 km</dd>
             <dt>Variable</dt>
-            <dd>2-metre air temperature</dd>
+            <dd>2-meter air temperature</dd>
           </dl>
           <h4>Processing method</h4>
           <p>Monthly temperature estimates were aggregated into annual means over the Bangkok study area. Temperatures were converted from Kelvin to Celsius. Linear regression was applied to estimate the long-term warming trend, alongside a five-year moving average and a 1991–2020 reference period. </p>
@@ -352,11 +352,11 @@
         <div class="limitations-list">
           <details open>
             <summary>Air temperature versus surface temperature</summary>
-            <p>ERA5-Land estimates atmospheric temperature approximately two metres above the ground, whereas Landsat measures land surface temperature. These variables describe different physical properties and should not be directly equated. </p>
+            <p>ERA5-Land estimates atmospheric temperature approximately two meters above the ground, whereas Landsat measures land surface temperature. These variables describe different physical properties and should not be directly equated. </p>
           </details>
           <details>
             <summary>Spatial resolution and administrative boundaries</summary>
-            <p>ERA5-Land is too coarse to reliably resolve individual Bangkok districts. Historical climate analysis uses a province-level study boundary, while district analysis uses 50 administrative district polygons. Landsat's 30-metre output does not represent independent thermal measurements at that resolution. </p>
+            <p>ERA5-Land is too coarse to reliably resolve individual Bangkok districts. Historical climate analysis uses a province-level study boundary, while district analysis uses 50 administrative district polygons. Landsat's 30-meter output does not represent independent thermal measurements at that resolution. </p>
           </details>
           <details>
             <summary>Seasonal and temporal representation</summary>
@@ -398,6 +398,89 @@
           <span>GitHub Pages</span>
         </div>
       </div>
+    </section>
+    <section class="section" id="data">
+      <p class="eyebrow">5. DATA &amp; REFERENCES</p>
+      <h2>Explore the research data.</h2>
+      <p class="findings-intro">Download the processed datasets used in this project for independent analysis, visualization and further research. </p>
+      <div class="download-grid">
+        <article class="download-card">
+          <span class="file-type">GEOJSON</span>
+          <h3>Bangkok district geography</h3>
+          <p>Administrative boundaries and environmental statistics for Bangkok's 50 districts, suitable for geographic information systems and spatial analysis. </p>
+          <div class="download-meta">50 DISTRICTS · EPSG:4326 · 2024</div>
+          <a class="download-button" href="data/bangkok_districts_2024.geojson" download>Download GeoJSON ↓</a>
+        </article>
+        <article class="download-card">
+          <span class="file-type">CSV</span>
+          <h3>District environmental statistics</h3>
+          <p>Tabular surface temperature, vegetation indices, land-cover percentages and classified coverage statistics. Compatible with spreadsheets and statistical analysis software. </p>
+          <div class="download-meta">50 RECORDS · MARCH–MAY 2024</div>
+          <a class="download-button" href="data/bangkok_districts_2024.csv" download>Download CSV ↓</a>
+        </article>
+        <article class="download-card">
+          <span class="file-type">JSON</span>
+          <h3>Historical air temperature</h3>
+          <p>Annual mean air temperature data derived from ERA5-Land, covering five decades of Bangkok's climate history. </p>
+          <div class="download-meta">50 YEARS · 1976–2025</div>
+          <a class="download-button" href="data/temperature_history.json" download>Download JSON ↓</a>
+        </article>
+      </div>
+      <div class="references-panel">
+        <p class="eyebrow">PRIMARY SOURCES</p>
+        <h3>Research references.</h3>
+        <div class="reference-list">
+          <a class="reference-item" href="https://doi.org/10.5194/essd-13-4349-2021" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">1.</span>
+            <div>
+              <h4>ERA5-Land</h4>
+              <p>Muñoz-Sabater et al. (2021). ERA5-Land: a state-of-the-art global reanalysis dataset for land applications. Earth System Science Data. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">2.</span>
+            <div>
+              <h4>Landsat Collection 2 Surface Temperature</h4>
+              <p>United States Geological Survey. Surface temperature product documentation and processing specifications. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://doi.org/10.1038/s41597-022-01307-4" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">3.</span>
+            <div>
+              <h4>Dynamic World</h4>
+              <p>Brown et al. (2022). Dynamic World, Near real-time global 10 m land use land cover mapping. Scientific Data. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">4.</span>
+            <div>
+              <h4>Normalized Difference Vegetation Index</h4>
+              <p>United States Geological Survey. Landsat NDVI methodology and product documentation. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://earthengine.google.com/" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">5.</span>
+            <div>
+              <h4>Google Earth Engine</h4>
+              <p>Geospatial processing platform used for satellite imagery, climate data and environmental analysis. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="repository-panel">
+        <div>
+          <p class="eyebrow">PROJECT REPOSITORY</p>
+          <h3>Inspect the source code.</h3>
+          <p>Access the website source code and processed research datasets on GitHub. </p>
+        </div>
+        <a class="download-button" href="https://github.com/BhumiTTSB/bangkok-50-years-heat" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+      </div>
+      <p class="data-disclaimer">The downloadable files contain processed research outputs rather than original satellite imagery. Original datasets remain subject to their respective providers' terms and attribution requirements. </p>
     </section>
   </main>
   <footer>
