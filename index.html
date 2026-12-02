@@ -12,11 +12,17 @@
 
 <body>
   <header class="navbar">
-    <a href="#" class="logo">BKK<span>·</span>HEAT</a>
-    <nav>
+    <a href="#overview" class="logo">BKK<span>·</span>HEAT</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
       <a href="#overview">Overview</a>
       <a href="#districts">Districts</a>
       <a href="#history">History</a>
+      <a href="#findings">Findings</a>
       <a href="#methodology">Methodology</a>
       <a href="#data">Data</a>
     </nav>
@@ -83,13 +89,13 @@
           <span id="map-layer-title">LAND SURFACE TEMPERATURE</span>
           <span>MARCH – MAY 2024</span>
         </div>
+        <div id="map"></div>
+        <div class="map-footer">
+          <span>Source: ERA5-Land / ECMWF</span>
+          <span>Unit: °C</span>
+        </div>
       </div>
-      <div id="map"></div>
-      <div class="map-footer">
-        <span>Source: Landsat 8/9 Collection 2 Level-2</span>
-        <span>Unit: °C</span>
-      </div>
-    </div>
+      <div class="district-info" id="district-info" aria-live="polite">Loading district data...</div>
       <div class="ranking-panel">
         <div class="ranking-header">
           <div>
