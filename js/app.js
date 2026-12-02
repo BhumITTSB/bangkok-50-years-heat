@@ -1,3 +1,21 @@
+let districtDataPromise = null;
+function loadDistrictData() {
+    if (!districtDataPromise) {
+        districtDataPromise = fetch("data/bangkok_districts_web.geojson")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`District data: HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .catch(error => {
+                districtDataPromise = null;
+                throw error;
+            });
+    }
+    return districtDataPromise;
+}
+
 const map = L.map("map").setView([13.7563, 100.5018], 10);
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -243,16 +261,7 @@ document.querySelectorAll(".layer-button").forEach(button => {
         switchLayer(button.dataset.layer);
     });
 });
-
-fetch("data/bangkok_districts_2024.geojson?t=" + Date.now(), {
-    cache: "no-store"
-})
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("HTTP " + response.status);
-        }
-        return response.json();
-    })
+loadDistrictData()
     .then(data => {
         if (!data.features || data.features.length !== 50) {
             throw new Error("Expected 50 district features");
@@ -342,7 +351,7 @@ async function loadTemperatureHistory() {
                         },
                         {
                             label: "1991–2020 baseline",
-                            ata: annual.map(() => metadata.baseline_c),
+                            data: annual.map(() => metadata.baseline_c),
                             borderColor: "#7a8ca5",
                             borderDash: [3, 5],
                             borderWidth: 1,
@@ -722,11 +731,7 @@ async function renderHeroDistrictMap() {
     const svg = document.getElementById("hero-district-map");
     if (!svg) return;
     try {
-        const response = await fetch("data/bangkok_districts_2024.geojson");
-        if (!response.ok) {
-            throw new Error("Hero map data unavailable");
-        }
-        const geojson = await response.json();
+        const geojson = await loadDistrictData();
         const features = geojson.features;
         const polygons = [];
         features.forEach(feature => {
