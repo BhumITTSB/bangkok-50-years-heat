@@ -830,3 +830,77 @@ async function renderHeroDistrictMap() {
 }
 
 renderHeroDistrictMap();
+
+const navToggle = document.getElementById("nav-toggle");
+const mainNav = document.getElementById("main-nav");
+const navLinks = mainNav.querySelectorAll("a");
+
+function closeNavigation() {
+    mainNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+}
+
+navToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.forEach(link => {
+    link.addEventListener("click", closeNavigation);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mainNav.classList.contains("open")) {
+        closeNavigation();
+        navToggle.focus();
+    }
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".navbar")) {
+        closeNavigation();
+    }
+});
+
+const navigationSections = Array.from(
+    document.querySelectorAll("main > section[id]")
+);
+
+function updateActiveNavigation() {
+    let current = "overview";
+    const offset = document.querySelector(".navbar").offsetHeight + 40;
+    navigationSections.forEach(section => {
+        if (section.getBoundingClientRect().top <= offset) {
+            current = section.id;
+        }
+    });
+    navLinks.forEach(link => {
+        const isActive = link.getAttribute("href") === "#" + current;
+        link.classList.toggle("active", isActive);
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+}
+
+let navigationFramePending = false;
+window.addEventListener("scroll", () => {
+    if (!navigationFramePending) {
+        navigationFramePending = true;
+        requestAnimationFrame(() => {
+            updateActiveNavigation();
+            navigationFramePending = false;
+        });
+    }
+}, {passive: true});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 800) {
+        closeNavigation();
+    }
+    updateActiveNavigation();
+});
+
+updateActiveNavigation();
