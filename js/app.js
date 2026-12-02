@@ -808,7 +808,7 @@ async function renderHeroDistrictMap() {
                             ${x.toFixed(2)}
                             ${y.toFixed(2)}`;
                 }).join(" ") + " Z";
-            }).join(" ");W
+            }).join(" ");
             path.setAttribute("d", pathData);
             path.setAttribute("class", "hero-district");
             path.setAttribute("fill-rule", "evenodd");
