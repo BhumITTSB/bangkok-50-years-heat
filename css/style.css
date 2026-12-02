@@ -1462,3 +1462,252 @@ footer {
         animation: none;
     }
 }
+
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 12px;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 4px 0;
+    background: var(--accent);
+}
+
+.navbar nav a.active {
+    color: var(--accent);
+}
+
+.hero-layout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero h1 {
+    letter-spacing: -0.065em;
+}
+
+.findings-grid, .workflow-grid, .history-stats, .correlation-stats, .year-display, .hero-statistics {
+    min-width: 0;
+}
+
+.ranking-table {
+    min-width: 460px;
+}
+
+.ranking-controls select, #correlation-metric {
+    max-width: 100%;
+}
+
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.district-info h3 {
+    color: var(--accent);
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.district-info p {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.district-info p strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+    
+    .hero h1 {
+        font-size: clamp(48px, 7.5vw, 90px);
+    }
+    
+    .navbar nav {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 800px) {
+    html {
+        scroll-padding-top: 75px;
+    }
+    
+    .navbar {
+        height: 64px;
+        padding: 0 6%;
+    }
+    
+    .logo {
+        font-size: 19px;
+    }
+    
+    .nav-toggle {
+        display: block;
+    }
+    
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 6%;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .navbar nav.open {
+        display: flex;
+    }
+    
+    .navbar nav a {
+        font-size: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    .navbar nav a:last-child {
+        border-bottom: none;
+    }
+    
+    .hero {
+        min-height: calc(100svh - 64px);
+    }
+}
+
+@media (max-width: 750px) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    
+    .hero h1 {
+        font-size: clamp(42px, 12vw, 85px);
+    }
+    
+    .section {
+        padding: 65px 6%;
+    }
+    
+    .section-heading {
+        gap: 18px;
+    }
+    
+    .map-panel, .history-panel, .correlation-panel, .ranking-panel {
+        padding: 12px;
+    }
+    
+    .map-header, .map-footer {
+        flex-wrap: wrap;
+        font-size: 9px;
+    }
+    
+    .layer-button {
+        flex: 1 1 40%;
+        min-height: 44px;
+        font-size: 11px;
+    }
+    
+    .ranking-controls {
+        width: 100%;
+    }
+    
+    .ranking-controls select {
+        flex: 1 1 140px;
+        min-height: 44px;
+    }
+    
+    #correlation-metric {
+        width: 100%;
+        min-height: 44px;
+    }
+    
+    .map-legend {
+        max-width: 150px;
+        padding: 8px;
+        font-size: 9px;
+    }
+    
+    .chart-container, .correlation-chart-container {
+        height: 320px;
+    }
+    
+    .dataset-specs {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0 10px;
+    }
+    
+    .dataset-specs dd {
+        overflow-wrap: anywhere;
+    }
+    
+    .district-info {
+        padding: 16px;
+    }
+    
+    footer {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-statistics, .year-display, .correlation-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-stat, .hero-stat:first-child {
+        padding: 14px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .hero-stat:last-child {
+        border-bottom: none;
+    }
+
+    .hero-stat span {
+        font-size: 10px;
+    }
+
+    .year-display > div {
+        padding: 8px 0;
+    }
+
+    .hero-actions {
+        gap: 16px;
+    }
+
+    .slider-labels {
+        font-size: 8px;
+    }
+
+    #map {
+        height: 380px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
