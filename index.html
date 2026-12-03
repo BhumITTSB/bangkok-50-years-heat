@@ -100,8 +100,8 @@
         </div>
         <div id="map"></div>
         <div class="map-footer">
-          <span>Source: ERA5-Land / ECMWF</span>
-          <span>Unit: °C</span>
+          <span id="map-source">Source: Landsat 8/9 Collection 2 Level-2</span>
+          <span id="map-unit">Unit: °C</span>
         </div>
       </div>
       <div class="district-info" id="district-info" aria-live="polite">Loading district data...</div>
@@ -197,8 +197,8 @@
           </div>
         </div>
         <div class="map-footer">
-          <span id="map-source">Source: Landsat 8/9 Collection 2 Level-2</span>
-          <span id="map-unit">Unit: °C</span>
+          <span>Source: ERA5-Land / ECMWF</span>
+          <span>Unit: °C</span>
         </div>
       </div>
     </section>
@@ -495,6 +495,8 @@
             <div>
               <h4>Dynamic World</h4>
               <p>Brown et al. (2022). Dynamic World, Near real-time global 10 m land use land cover mapping. Scientific Data. </p>
+              <p>This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute. </p>
+              <p>Licensed under CC BY 4.0. Contains modified Copernicus Sentinel data (2024). Land-cover statistics were processed and aggregated for this project. </p>
             </div>
             <span class="reference-arrow">↗</span>
           </a>
@@ -511,6 +513,24 @@
             <div>
               <h4>Google Earth Engine</h4>
               <p>Geospatial processing platform used for satellite imagery, climate data and environmental analysis. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level1" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">6.</span>
+            <div>
+              <h4>FAO Global Administrative Unit Layers (GAUL 2015)</h4>
+              <p>Food and Agriculture Organization of the United Nations (2015). Global Administrative Unit Layers, Level 1. </p>
+              <p>Used to define Bangkok's administrative boundary for the 1976–2025 historical air temperature analysis. </p>
+            </div>
+            <span class="reference-arrow">↗</span>
+          </a>
+          <a class="reference-item" href="https://data.go.th/dataset/district" target="_blank" rel="noopener noreferrer">
+            <span class="reference-number">7.</span>
+            <div>
+              <h4>Bangkok Metropolitan Administration — District Boundaries</h4>
+              <p>Geographic Information Division, Bangkok Metropolitan Administration. Administrative boundaries of Bangkok's 50 districts, obtained through the BMA GeoServer WFS service (BMAWMS:district). </p>
+              <p>Boundaries were reprojected, combined with environmental statistics and simplified for web visualization. </p>
             </div>
             <span class="reference-arrow">↗</span>
           </a>
