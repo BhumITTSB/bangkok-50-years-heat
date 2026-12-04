@@ -97,8 +97,6 @@ Original datasets remain subject to their respective providers' licensing and at
 
 This project uses publicly available climate, satellite and geographic data provided by ECMWF, USGS, Google, FAO and the BMA.
 
-
-
-
+## Inspiration
 
 This project was created in inspiration from my visit to the Thailand Space Expo 2026, on the 31st of October, especially from the 3rd annual GeoHackathon competition. 
